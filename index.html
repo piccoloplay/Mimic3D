@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Mimic 3D Rendering Using SDF Combined with AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet"/>
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['\\(','\\)'], ['$','$']], displayMath: [['\\[','\\]'], ['$$','$$']] },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+</head>
+<body>
+
+  <!-- ─── FLOATING CG SYMBOLS ─── -->
+  <div class="math-bg" aria-hidden="true">
+    <span style="top:6%;left:4%;font-size:1rem;">∩</span>
+    <span style="top:22%;left:92%;font-size:.85rem;">∪</span>
+    <span style="top:45%;left:3%;font-size:.75rem;">∇</span>
+    <span style="top:65%;left:94%;font-size:.9rem;">SDF</span>
+    <span style="top:82%;left:8%;font-size:.7rem;">f(p)</span>
+    <span style="top:15%;left:50%;font-size:.65rem;">t<sub>in</sub></span>
+  </div>
+
+  <!-- ─── NAV ─── -->
+  <nav>
+    <span class="nav-logo" id="c-nav-logo"></span>
+    <ul class="nav-links">
+      <li><a href="#hackmore">SDF</a></li>
+      <li><a href="#proposta">proposta</a></li>
+      <li><a href="#replyai">film fest</a></li>
+      <li><a href="#contact">link</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── § 01 — HACK MORE & SDF ─── -->
+  <section class="content fade" id="hackmore" style="margin-top:60px;padding-top:4rem;">
+    <div class="sec-wrap">
+      <span class="sec-num" id="c-hm-num"></span>
+      <h2 id="c-hm-title"></h2>
+    </div>
+
+    <p class="section-intro" id="c-hm-intro"></p>
+
+    <!-- SLIDE SLIDER -->
+    <div class="slider-block fade" style="margin:2rem 0;">
+      <div class="slider-hdr">
+        <span class="sec-num" style="font-size:.6rem;">SLIDES</span>
+        <span class="slider-label">Hack More — Presentazione</span>
+        <div class="slider-nav-btns">
+          <button class="sl-arrow" id="hmPrev" aria-label="precedente">‹</button>
+          <span class="sl-counter" id="hmCounter">…</span>
+          <button class="sl-arrow" id="hmNext" aria-label="successivo">›</button>
+        </div>
+      </div>
+      <div class="slider-track-wrap" id="hmTrack">
+        <div class="slider-track" id="hmSlides"></div>
+      </div>
+      <div class="slider-dots" id="hmDots"></div>
+    </div>
+
+    <!-- SDF THEORY BOXES -->
+    <div class="theory-boxes" id="c-hm-boxes"></div>
+  </section>
+
+  <!-- ─── § 02 — LA PROPOSTA ─── -->
+  <section class="content fade" id="proposta">
+    <div class="sec-wrap">
+      <span class="sec-num" id="c-pr-num"></span>
+      <h2 id="c-pr-title"></h2>
+    </div>
+
+    <!-- YOUTUBE EMBED -->
+    <div class="yt-embed fade" id="c-pr-yt"></div>
+
+    <!-- BEAR COMPARISON -->
+    <div class="bear-compare fade">
+      <div class="bear-card">
+        <img src="img/bear_flat.png" alt="SDF primitives — flat" draggable="false"/>
+        <span class="bear-label">CSG Primitives</span>
+      </div>
+      <div class="bear-arrow">→</div>
+      <div class="bear-card">
+        <img src="img/bear_render.png" alt="SDF + AI render" draggable="false"/>
+        <span class="bear-label">SDF + AI Render</span>
+      </div>
+    </div>
+
+    <!-- PROPOSAL BOXES -->
+    <div class="theory-boxes" id="c-pr-boxes"></div>
+  </section>
+
+  <!-- ─── § 03 — REPLY AI FILM FESTIVAL ─── -->
+  <section class="content fade" id="replyai">
+    <div class="sec-wrap">
+      <span class="sec-num" id="c-ra-num"></span>
+      <h2 id="c-ra-title"></h2>
+    </div>
+
+    <div id="c-ra-box"></div>
+
+    <!-- YOUTUBE EMBED — prima partecipazione -->
+    <div class="yt-embed fade" id="c-ra-yt"></div>
+  </section>
+
+  <!-- ─── § 04 — LINK ─── -->
+  <section class="content fade" id="contact">
+    <div class="sec-wrap">
+      <span class="sec-num" id="c-contact-num"></span>
+      <h2 id="c-contact-title"></h2>
+    </div>
+    <div class="contact-links-grid" id="c-contact-links"></div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="site-footer">
+    <span class="footer-code" id="c-footer-text"></span>
+    <span class="footer-eq" id="c-footer-eq"></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

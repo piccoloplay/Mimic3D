@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "siteTitle": "Mimic 3D Rendering Using SDF Combined with AI",
+    "navLogo": "» Mimic3D.sdf",
+    "footerText": "Mimic 3D · SDF × AI",
+    "footerEq": "sdf(p) = length(p) − r"
+  },
+
+  "hackmore": {
+    "sectionNum": "§ 01",
+    "sectionTitle": "Hack More & Signed Distance Functions",
+    "intro": "Qualche mese fa ho partecipato a Hack More, un hackathon organizzato da IMATI, l'Eurographics Italian Chapter e l'Università degli Studi di Milano. La sfida era costruire e renderizzare scene 3D usando la Constructive Solid Geometry — e soprattutto le Signed Distance Functions. È stato lì che ho capito quanto fossero potenti, e da lì è nato Mimic 3D: l'idea di replicare il rendering 3D tradizionale usando SDF e intelligenza artificiale.",
+    "slidesCount": 43,
+    "boxes": [
+      {
+        "type": "def",
+        "label": "DEFINIZIONE — Signed Distance Function",
+        "title": "Cos'è una SDF?",
+        "paragraphs": [
+          "L'idea è sorprendentemente semplice: una <strong>Signed Distance Function</strong> è una funzione che, dato un punto nello spazio, ti dice quanto è lontano dalla superficie di un oggetto. Se il punto è fuori, il valore è positivo. Se è dentro, negativo. Se è esattamente sulla superficie, zero."
+        ],
+        "math": [
+          "\\[ f_{\\text{sphere}}(\\mathbf{p}) = \\|\\mathbf{p}\\| - r \\]"
+        ],
+        "paragraphsAfter": [
+          "Questa qui sopra, per esempio, è la SDF di una sfera centrata nell'origine con raggio \\(r\\). Descrive completamente la sfera in una sola espressione."
+        ]
+      },
+      {
+        "type": "prop",
+        "label": "OPERAZIONI — Booleane con SDF",
+        "title": "Combinare oggetti diventa banale",
+        "paragraphs": [
+          "La cosa bella delle SDF è che combinare oggetti complessi si riduce a operazioni semplicissime. Vuoi l'unione di due forme? Prendi il minimo. L'intersezione? Il massimo. Vuoi sottrarre una forma dall'altra? Massimo con il segno invertito."
+        ],
+        "math": [
+          "\\[ a \\cup b = \\min(f_a,\\, f_b) \\]",
+          "\\[ a \\cap b = \\max(f_a,\\, f_b) \\]",
+          "\\[ a \\setminus b = \\max(f_a,\\, -f_b) \\]"
+        ],
+        "paragraphsAfter": [
+          "Con queste tre operazioni puoi costruire praticamente qualsiasi cosa — basta combinare primitive semplici come sfere, cubi e cilindri."
+        ]
+      },
+      {
+        "type": "thm",
+        "label": "ALGORITMO — Ray Marching",
+        "title": "Come si renderizza una SDF",
+        "paragraphs": [
+          "Per trasformare una SDF in un'immagine si usa il <strong>ray marching</strong> (o sphere tracing). Per ogni pixel si lancia un raggio dalla camera. Ad ogni passo si chiede alla SDF: \"quanto sono lontano dalla cosa più vicina?\" Se la risposta è praticamente zero, abbiamo colpito qualcosa. Altrimenti avanziamo esattamente di quella distanza — tanto sappiamo che non c'è nulla di più vicino."
+        ],
+        "code": [
+          "t = 0",
+          "for i in 0..MAX_STEPS:",
+          "  p = origin + t * direction",
+          "  d = sceneSDF(p)",
+          "  if d < EPSILON: → HIT",
+          "  t += d"
+        ]
+      },
+      {
+        "type": "def",
+        "label": "NORMALI — Il gradiente",
+        "title": "Trovare la direzione della superficie",
+        "paragraphs": [
+          "Per fare shading serve sapere in che direzione \"guarda\" la superficie in un punto. Con le SDF basta calcolare il gradiente — si valuta la funzione in punti leggermente spostati lungo ogni asse e si vede come cambia:"
+        ],
+        "math": [
+          "\\[ \\mathbf{N}(\\mathbf{p}) = \\text{normalize}\\begin{pmatrix} f(\\mathbf{p}+\\varepsilon\\hat{x}) - f(\\mathbf{p}) \\\\ f(\\mathbf{p}+\\varepsilon\\hat{y}) - f(\\mathbf{p}) \\\\ f(\\mathbf{p}+\\varepsilon\\hat{z}) - f(\\mathbf{p}) \\end{pmatrix} \\]"
+        ]
+      }
+    ]
+  },
+
+  "proposta": {
+    "sectionNum": "§ 02",
+    "sectionTitle": "Mimic 3D Rendering Using SDF Combined with AI",
+    "youtubeId": "i8Sapxfdnw4",
+    "boxes": [
+      {
+        "type": "curiosity",
+        "label": "L'IDEA — Perché le SDF mi hanno colpito",
+        "title": "Un modo diverso di pensare il 3D",
+        "paragraphs": [
+          "Normalmente quando si fa 3D si ragiona in mesh: vertici, triangoli, UV mapping. È un processo potente ma anche lungo e molto tecnico. Le SDF rovesciano la prospettiva: gli oggetti non sono fatti di poligoni, sono descritti da <strong>funzioni matematiche</strong>.",
+          "Quello che mi ha colpito durante l'hackathon è quanto sia naturale lavorarci. Vuoi una sfera? Una riga di codice. Vuoi scavarci dentro un buco? Un <code>max</code>. Vuoi fondere due forme insieme in modo morbido? Un <em>smooth min</em>. E il risultato è sempre perfettamente liscio, senza preoccuparsi di polygon count.",
+          "Non dico che le SDF sostituiscano la modellazione tradizionale — sarebbe ingenuo. Ma credo che, soprattutto combinandole con l'<strong>AI generativa</strong>, aprano possibilità che fino a poco fa non c'erano. È un approccio diverso, e secondo me vale la pena esplorarlo."
+        ]
+      },
+      {
+        "type": "prop",
+        "label": "IL PROGETTO — Cosa vorrei fare",
+        "title": "Mimic 3D — SDF in Unity + rendering AI con Seedance 2",
+        "paragraphs": [
+          "L'idea per il progetto di Computer Grafica — <strong>Mimic 3D</strong> — è questa:",
+          "Partire da zero e scrivere un <strong>ray marcher SDF in shader HLSL</strong> su Unity. Le primitive base — sfere, cubi, cilindri — con le operazioni booleane e lo smooth blending. Niente librerie esterne, tutto scritto a mano per capire davvero come funziona.",
+          "Poi usare queste SDF per <strong>modellare personaggi e scene</strong>. Le immagini qui sotto mostrano il percorso: si parte dalle primitive SDF (sfere colorate che compongono la forma) e si arriva a un personaggio renderizzato con shading, riflessi e materiali.",
+          "Il passo in più: prendere il render SDF come input video e passarlo attraverso <strong>Seedance 2</strong> (un modello AI video-to-video) per trasformarne lo stile visivo — aggiungere materiali realistici, illuminazione cinematografica e dettagli che partendo da un render tecnico sarebbero molto più lunghi da ottenere. L'AI non sostituisce il lavoro, lo amplifica."
+        ]
+      }
+    ]
+  },
+
+  "replyai": {
+    "sectionNum": "§ 03",
+    "sectionTitle": "Reply AI Film Festival",
+    "youtubeId": "J8ZbAqeAC7E",
+    "box": {
+      "type": "curiosity",
+      "label": "UN PASSO IN PIÙ — Se il progetto viene accettato",
+      "title": "Portarlo al Reply AI Film Festival",
+      "paragraphs": [
+        "Lo so che è ambizioso, ma se il progetto viene accettato mi piacerebbe fare un tentativo in più: partecipare al <strong>Reply AI Film Festival</strong>, una competizione dove l'intelligenza artificiale incontra il cinema.",
+        "Due anni fa ho partecipato alla prima edizione. Non avevo esperienza, non sapevo bene cosa stessi facendo, ma sono riuscito a portare a termine un corto. Quel primo tentativo — per quanto imperfetto — mi ha fatto capire che è fattibile, e che mi piace molto.",
+        "L'idea sarebbe usare le scene SDF come base, trasformarle con Seedance 2, e montare un cortometraggio che metta insieme tutto: Computer Grafica, AI, storytelling. Non so se ci riuscirò, ma avere un obiettivo concreto come questo mi aiuta a rimanere motivato e a portare il progetto fino in fondo.",
+        "Qui sotto c'è il video della mia prima partecipazione — niente di perfetto, ma la dimostrazione che si può provare."
+      ],
+      "linkHref": "https://www.reply.com/it/artificial-intelligence/reply-ai-film-festival",
+      "linkLabel": "🎬 Reply AI Film Festival →"
+    }
+  },
+
+  "contact": {
+    "sectionNum": "§ 04",
+    "sectionTitle": "Link & Risorse",
+    "links": [
+      { "icon": "HM", "label": "Hack More",          "href": "#hackmore" },
+      { "icon": "EG", "label": "Eurographics",        "href": "https://eg.org" },
+      { "icon": "AI", "label": "Reply AI Film Fest",   "href": "https://www.reply.com/it/artificial-intelligence/reply-ai-film-festival" },
+      { "icon": "YT", "label": "Demo YouTube",         "href": "https://youtu.be/i8Sapxfdnw4" }
+    ]
+  }
+}
